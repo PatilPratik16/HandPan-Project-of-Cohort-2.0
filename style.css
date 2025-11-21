@@ -1,0 +1,180 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --size: 400px;
+  --tone-size: 56px; 
+  --tone-radius: 0.36;
+  --bg: #212121;
+  --rim: #573d15;
+  --metal-1: linear-gradient(180deg, #3b3224, #241b14);
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  font-family: monospace, monospace;
+  background: var(--bg);
+  color: #fff;
+}
+
+.main {
+  min-height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 22px;
+}
+
+.handpan {
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  position: relative;
+  margin-top: 10px;
+  background: var(--metal-1);
+  border: 4px solid rgba(0, 0, 0, 0.5);
+  box-shadow: inset 0 18px 40px rgba(0, 0, 0, 0.6),
+    0 30px 60px rgba(0, 0, 0, 0.5);
+  display: block;
+  overflow: hidden;
+}
+
+
+.handpan::before {
+  content: "";
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  box-shadow: inset 0 8px 20px rgba(255, 255, 255, 0.02),
+    inset 0 -10px 30px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+
+.handpan::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--size) * 0.32);
+  height: calc(var(--size) * 0.32);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    rgba(255, 255, 255, 0.06),
+    rgba(0, 0, 0, 0.5)
+  );
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6),
+    inset 0 6px 12px rgba(255, 255, 255, 0.02);
+  border: 2px solid rgba(0, 0, 0, 0.45);
+  z-index: 5;
+}
+
+.tone {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--tone-size);
+  height: var(--tone-size);
+  margin-left: calc(var(--tone-size) / -2);
+  margin-top: calc(var(--tone-size) / -2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #2f2720, #1b1310);
+  border: 2px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.6),
+    inset 0 4px 8px rgba(255, 255, 255, 0.02);
+  font-size: 13px;
+  user-select: none;
+  z-index: 6;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+  transform-origin: 50% calc(var(--size) / 2);
+  cursor: pointer;
+}
+
+.tone:hover {
+  transform: scale(1.06);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.65),
+    inset 0 6px 12px rgba(255, 255, 255, 0.03);
+}
+
+.tone:nth-child(1) {
+  transform: rotate(0deg)
+    translateY(calc(-1 * var(--size) * var(--tone-radius))) rotate(0deg);
+}
+.tone:nth-child(2) {
+  transform: rotate(40deg)
+    translateY(calc(-1 * var(--size) * var(--tone-radius))) rotate(-40deg);
+}
+.tone:nth-child(3) {
+  transform: rotate(80deg)
+    translateY(calc(-1 * var(--size) * var(--tone-radius))) rotate(-80deg);
+}
+.tone:nth-child(4) {
+  transform: rotate(120deg)
+    translateY(calc(-1 * var(--size) * var(--tone-radius))) rotate(-120deg);
+}
+.tone:nth-child(5) {
+  transform: rotate(160deg)
+    translateY(calc(-1 * var(--size) * var(--tone-radius))) rotate(-160deg);
+}
+.tone:nth-child(6) {
+  transform: rotate(200deg)
+    translateY(calc(-1 * var(--size) * var(--tone-radius))) rotate(-200deg);
+}
+.tone:nth-child(7) {
+  transform: rotate(240deg)
+    translateY(calc(-1 * var(--size) * var(--tone-radius))) rotate(-240deg);
+}
+.tone:nth-child(8) {
+  transform: rotate(280deg)
+    translateY(calc(-1 * var(--size) * var(--tone-radius))) rotate(-280deg);
+}
+.tone:nth-child(9) {
+  transform: rotate(320deg)
+    translateY(calc(-1 * var(--size) * var(--tone-radius))) rotate(-320deg);
+}
+
+.tone::before {
+  content: "";
+  width: 34%;
+  height: 34%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 40% 35%,
+    rgba(255, 255, 255, 0.06),
+    rgba(0, 0, 0, 0.6)
+  );
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: inset 0 6px 10px rgba(0, 0, 0, 0.5);
+  z-index: 2;
+}
+
+@media (max-width: 520px) {
+  :root {
+    --size: 320px;
+    --tone-size: 48px;
+  }
+  .handpan {
+    transform: translateZ(0);
+  }
+}
+
+.main h1 {
+  margin-top: 6px;
+  font-size: 20px;
+  color: #e6e6e6;
+  letter-spacing: 0.6px;
+}
